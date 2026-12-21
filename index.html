@@ -3,421 +3,401 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>~* Journal / Home Page *~</title>
+  <title>root@journal:~#</title>
   <style>
     :root {
-      --page-bg: #c0c0c0;
-      --paper: #fffdf5;
-      --panel: #e8e4d8;
-      --ink: #111111;
-      --muted: #555555;
-      --link: #0000ee;
-      --link-visited: #551a8b;
-      --link-hover: #cc0000;
-      --border-dark: #404040;
-      --border-light: #ffffff;
-      --accent-bar: #000080;
-      --accent-text: #ffffff;
+      --bg: #050806;
+      --panel: #09110c;
+      --panel-2: #0d1912;
+      --phosphor: #39ff14;
+      --phosphor-dim: #1b8f29;
+      --phosphor-mid: #25c940;
+      --border: #174622;
+      --glow: rgba(57, 255, 20, 0.14);
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, "Courier New", monospace;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      padding: 18px 10px 48px;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", Times, serif;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--phosphor);
+      font-family: var(--font-mono);
       font-size: 14px;
-      line-height: 1.5;
-      background-color: #d6d2c4;
-      background-image:
-        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
-      background-size: 16px 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--link); text-decoration: underline; }
-    a:visited { color: var(--link-visited); }
-    a:hover { color: var(--link-hover); }
+    /* Subtle CRT scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.24) 3px,
+        rgba(0, 0, 0, 0.24) 4px
+      );
+      z-index: 50;
+    }
+
+    a { color: var(--phosphor); text-decoration: none; border-bottom: 1px dashed var(--phosphor-dim); }
+    a:hover { color: #b8ffaa; border-bottom-style: solid; }
 
     .shell {
-      max-width: 820px;
-      margin: 0 auto;
-      background: var(--paper);
-      border: 2px outset var(--border-light);
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+      max-width: 920px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
     }
 
-    /* Classic title bar */
-    .topbar {
-      background: var(--accent-bar);
-      color: var(--accent-text);
-      padding: 6px 10px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
-      font-size: 11px;
-      font-weight: bold;
+    .term-header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: 0 0 28px var(--glow);
+      margin-bottom: 18px;
+    }
+
+    .term-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      letter-spacing: 0.02em;
-    }
-
-    .marquee-wrap {
-      background: #000000;
-      color: #00ff66;
-      font-family: "Courier New", Courier, monospace;
+      padding: 7px 12px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
       font-size: 12px;
-      padding: 4px 8px;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 2px solid var(--border-dark);
-    }
-    .marquee-text {
-      display: inline-block;
-      padding-left: 100%;
-      animation: scroll-left 22s linear infinite;
-    }
-    @keyframes scroll-left {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
+      color: var(--phosphor-mid);
     }
 
-    header.banner {
-      padding: 16px 18px 12px;
-      border-bottom: 2px groove var(--border-light);
-      background: #f4f1e6;
+    .hero {
+      padding: 18px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 14px;
     }
 
-    .brand h1 {
+    .hero h1 {
       margin: 0;
-      font-family: "Times New Roman", Times, serif;
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 0.01em;
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-family: Verdana, sans-serif;
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
     }
 
-    /* Classic beveled buttons */
-    button, input, textarea, select {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.05em;
+      background: var(--phosphor);
+      vertical-align: -0.14em;
+      margin-left: 4px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero p {
+      margin: 6px 0 0;
       font-size: 12px;
-      color: var(--ink);
+      color: var(--phosphor-dim);
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: var(--phosphor);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
     }
 
     button {
-      background: #d4d0c8;
-      border: 2px outset #ffffff;
-      padding: 4px 10px;
+      padding: 7px 12px;
       cursor: pointer;
+      font-size: 12px;
+      transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
     }
-    button:active {
-      border-style: inset;
+    button:hover {
+      background: var(--panel-2);
+      border-color: var(--phosphor-mid);
+      box-shadow: 0 0 10px var(--glow);
     }
     button.primary {
-      font-weight: bold;
-      background: #e4e0d8;
+      background: var(--phosphor);
+      color: var(--bg);
+      border-color: var(--phosphor);
+      font-weight: 700;
     }
+    button.primary:hover { background: #7dff66; }
 
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    /* Two-column old-web layout */
-    .layout {
+    .grid {
       display: grid;
-      grid-template-columns: 185px 1fr;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
     }
-    @media (max-width: 680px) {
-      .layout { grid-template-columns: 1fr; }
-      aside.sidebar { border-right: none; border-bottom: 2px groove var(--border-light); }
+    @media (max-width: 740px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
     aside.sidebar {
-      background: var(--panel);
-      border-right: 2px groove var(--border-light);
-      padding: 12px;
-      font-family: Verdana, sans-serif;
-      font-size: 11px;
+      display: grid;
+      gap: 14px;
     }
 
     .box {
-      border: 1px solid #888;
-      background: #f9f7ef;
-      padding: 8px;
-      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px;
+      font-size: 12px;
     }
-    .box h3 {
-      margin: -8px -8px 8px;
-      padding: 3px 6px;
-      background: #333366;
-      color: #fff;
-      font-size: 11px;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .box-title {
+      color: var(--phosphor-mid);
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-list {
-      list-style: square;
-      margin: 0;
-      padding-left: 16px;
+    .filters { display: grid; gap: 5px; }
+    .filter-btn {
+      text-align: left;
+      width: 100%;
+      background: transparent;
+      border-color: transparent;
+      color: var(--phosphor-dim);
+      padding: 5px 8px;
     }
-    .nav-list li { margin: 4px 0; }
-    .nav-list a.active {
-      font-weight: bold;
-      color: #cc0000;
-      text-decoration: none;
-    }
-
-    .counter {
-      font-family: "Courier New", Courier, monospace;
-      background: #000;
-      color: #ff3333;
-      padding: 3px 6px;
-      letter-spacing: 2px;
-      font-weight: bold;
-      display: inline-block;
-      border: 2px inset #888;
+    .filter-btn:hover { border-color: var(--border); color: var(--phosphor); }
+    .filter-btn.active {
+      background: var(--panel-2);
+      border-color: var(--phosphor-mid);
+      color: var(--phosphor);
     }
 
-    main.content {
-      padding: 14px 16px 24px;
-    }
+    .kv { color: var(--phosphor-dim); margin: 3px 0; }
+    .kv span { color: var(--phosphor); }
 
-    .toolbar {
+    .controls {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #888;
-      flex-wrap: wrap;
     }
-    .toolbar input[type="search"] {
-      flex: 1 1 180px;
-      background: #fff;
-      border: 2px inset #999;
-      padding: 4px 6px;
+    .controls input[type="search"] {
+      flex: 1;
+      padding: 8px 10px;
+      outline: none;
     }
+    .controls input[type="search"]:focus { border-color: var(--phosphor); }
 
     .feed { display: grid; gap: 16px; }
 
     article.post {
-      border: 1px solid #777;
-      background: #ffffff;
-      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 18px;
     }
 
-    .post-head {
-      border-bottom: 1px dotted #999;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+    .post-meta {
+      font-size: 11px;
+      color: var(--phosphor-dim);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .post h2 {
-      margin: 0;
-      font-size: 19px;
-      color: #000066;
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .post h2::before {
+      content: "$ cat ";
+      color: var(--phosphor-dim);
+      font-weight: 400;
     }
 
-    .meta {
-      margin-top: 2px;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .body p { margin: 0 0 10px; }
+    .body p { margin: 0 0 10px; color: #b6ffb0; }
     .body blockquote {
-      margin: 10px 0;
-      padding: 6px 10px;
-      background: #f4f1e6;
-      border-left: 3px solid #333366;
-      color: #333;
-      font-style: italic;
+      margin: 12px 0;
+      padding: 4px 12px;
+      border-left: 2px solid var(--phosphor-mid);
+      color: var(--phosphor-mid);
+      background: rgba(57, 255, 20, 0.04);
     }
 
     .audio-card {
-      margin: 12px 0;
-      padding: 8px 10px;
-      background: #ece9df;
-      border: 2px inset #fff;
+      margin: 14px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
-    .audio-title {
-      font-family: Verdana, sans-serif;
+    .audio-label {
       font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 6px;
+      color: var(--phosphor-mid);
+      margin-bottom: 8px;
     }
-    audio { width: 100%; height: 34px; }
+    audio {
+      width: 100%;
+      height: 36px;
+      filter: hue-rotate(85deg) saturate(1.8) brightness(0.92);
+    }
 
     .photos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 14px;
     }
     .photos img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      border: 2px outset #ccc;
-      padding: 2px;
-      background: #fff;
+      border: 1px solid var(--border);
       cursor: zoom-in;
       display: block;
+      filter: contrast(1.06) saturate(0.88);
     }
+    .photos img:hover { border-color: var(--phosphor); filter: none; }
 
     .tags {
-      margin-top: 10px;
-      padding-top: 6px;
-      border-top: 1px dotted #ccc;
-      font-family: Verdana, sans-serif;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--phosphor-dim);
     }
 
     footer {
-      border-top: 2px groove var(--border-light);
-      background: #e8e4d8;
-      padding: 8px 12px;
-      text-align: center;
-      font-family: Verdana, sans-serif;
-      font-size: 10px;
-      color: #444;
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--phosphor-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Modals */
     dialog {
-      width: min(640px, calc(100vw - 24px));
-      background: #d4d0c8;
-      color: #000;
-      border: 2px outset #fff;
+      width: min(660px, calc(100vw - 24px));
+      background: var(--panel);
+      color: var(--phosphor);
+      border: 1px solid var(--phosphor-mid);
+      box-shadow: 0 0 36px rgba(57, 255, 20, 0.2);
       padding: 0;
-      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
 
     .dialog-bar {
-      background: var(--accent-bar);
-      color: #fff;
-      padding: 5px 8px;
-      font-family: Verdana, sans-serif;
-      font-size: 11px;
-      font-weight: bold;
+      padding: 8px 12px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
     }
-    .dialog-body { padding: 14px; }
+    .dialog-body { padding: 16px; }
 
-    .field { margin-bottom: 10px; }
+    .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-family: Verdana, sans-serif;
       font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 4px;
+      color: var(--phosphor-mid);
+      margin-bottom: 5px;
     }
     .field input, .field textarea, .field select {
       width: 100%;
-      background: #fff;
-      border: 2px inset #999;
-      padding: 5px 6px;
+      padding: 8px 10px;
+      outline: none;
     }
-    .field textarea {
-      min-height: 120px;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 12px;
-      resize: vertical;
-    }
-
+    .field textarea { min-height: 130px; resize: vertical; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     .modal-foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #999;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
+
     .status {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11px;
-      margin-top: 6px;
-      color: #000066;
+      font-size: 12px;
+      color: var(--phosphor-mid);
+      margin-top: 8px;
       white-space: pre-wrap;
     }
 
     dialog.lightbox {
-      background: #fff;
-      padding: 6px;
+      background: var(--bg);
+      padding: 8px;
       width: auto;
     }
     dialog.lightbox img {
-      max-width: 90vw;
-      max-height: 84vh;
+      max-width: 92vw;
+      max-height: 86vh;
       display: block;
-      border: 1px solid #000;
+      border: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <div class="topbar">
-      <span>journal.github.io — Personal Weblog</span>
-      <span>[ EST. 2026 ]</span>
-    </div>
-
-    <div class="marquee-wrap">
-      <div class="marquee-text">
-        Welcome to my personal web log ::: Writing, demos, field recordings &amp; snapshots ::: Last updated December 2026 ::: Sign nothing, just read and listen :::
+    <section class="term-header">
+      <div class="term-bar">
+        <span>TTY1 // GITHUB PAGES STATIC NODE</span>
+        <span id="clock">00:00:00 UTC</span>
       </div>
-    </div>
-
-    <header class="banner">
-      <div class="brand">
-        <h1>Devin's Web Log</h1>
-        <p>Notes, music sketches, and personal photos on the open web.</p>
+      <div class="hero">
+        <div>
+          <h1>root@journal:~<span class="cursor"></span></h1>
+          <p>// logs, stems, field recordings &amp; personal frames</p>
+        </div>
+        <div class="actions">
+          <button id="openStudioBtn" class="primary">[+ write_entry]</button>
+          <button id="openSyncBtn">[git_sync]</button>
+        </div>
       </div>
-      <div class="actions">
-        <button id="openStudioBtn" class="primary">+ New Post</button>
-        <button id="openSyncBtn">GitHub Sync</button>
-      </div>
-    </header>
+    </section>
 
-    <div class="layout">
+    <div class="grid">
       <aside class="sidebar">
         <div class="box">
-          <h3>Navigation</h3>
-          <ul class="nav-list" id="typeFilters">
-            <li><a href="#" class="active" data-type="all">All Entries</a></li>
-            <li><a href="#" data-type="essay">Writing / Notes</a></li>
-            <li><a href="#" data-type="music">Music &amp; Audio</a></li>
-            <li><a href="#" data-type="photo">Photo Log</a></li>
-          </ul>
+          <div class="box-title">./filters</div>
+          <div class="filters" id="typeFilters">
+            <button class="filter-btn active" data-type="all">&gt; all_logs</button>
+            <button class="filter-btn" data-type="essay">&gt; writing</button>
+            <button class="filter-btn" data-type="music">&gt; audio</button>
+            <button class="filter-btn" data-type="photo">&gt; photos</button>
+          </div>
         </div>
 
         <div class="box">
-          <h3>Status</h3>
-          <p style="margin:0;">Mood: focused<br>Format: HTML + JSON<br>Host: GitHub Pages</p>
-        </div>
-
-        <div class="box">
-          <h3>Visitors</h3>
-          <div class="counter" id="hitCounter">000421</div>
+          <div class="box-title">./sysinfo</div>
+          <div class="kv">host: <span>github.io</span></div>
+          <div class="kv">feed: <span>posts.json</span></div>
+          <div class="kv">entries: <span id="entryCount">0</span></div>
+          <div class="kv">local_hits: <span id="hitCounter">000001</span></div>
         </div>
       </aside>
 
-      <main class="content">
-        <div class="toolbar">
-          <input id="searchInput" type="search" placeholder="Search title, text, or tags..." />
-          <button type="button" id="clearSearchBtn">Clear</button>
+      <main>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="grep -i 'query' (title, body, tags)..." />
+          <button type="button" id="clearSearchBtn">clear</button>
         </div>
 
         <section class="feed" id="feed"></section>
@@ -425,132 +405,139 @@
     </div>
 
     <footer>
-      Best viewed in any browser &bull; Hand-coded single-file blog &bull; No tracking, no ads.
+      <span>EOF // zero-tracker static build</span>
+      <span>click any photo to inspect</span>
     </footer>
   </div>
 
   <!-- Composer Modal -->
   <dialog id="studioDialog">
-    <div class="dialog-bar">New Weblog Entry</div>
+    <div class="dialog-bar">composer.sh — new entry</div>
     <form id="postForm" class="dialog-body" method="dialog">
       <div class="row">
         <div class="field">
-          <label>Title</label>
-          <input id="postTitle" required placeholder="Late mix notes / Afternoon walk" />
+          <label>TITLE</label>
+          <input id="postTitle" required placeholder="mix_revision_04" />
         </div>
         <div class="field">
-          <label>Category</label>
+          <label>STREAM</label>
           <select id="postType">
-            <option value="essay">Writing</option>
-            <option value="music">Music</option>
-            <option value="photo">Photos</option>
+            <option value="essay">essay</option>
+            <option value="music">music</option>
+            <option value="photo">photo</option>
           </select>
         </div>
       </div>
 
       <div class="field">
-        <label>Body (blank line = new paragraph, "&gt; " = quote)</label>
-        <textarea id="postBody" placeholder="Write your post here..."></textarea>
+        <label>BODY (blank line = paragraph, "&gt; " = quote)</label>
+        <textarea id="postBody" placeholder="Write notes..."></textarea>
       </div>
 
       <div class="row">
         <div class="field">
-          <label>Audio URL (MP3/WAV/OGG)</label>
+          <label>AUDIO_URL (MP3/WAV/OGG)</label>
           <input id="audioUrl" placeholder="assets/audio/demo.mp3 or https://..." />
         </div>
         <div class="field">
-          <label>Or upload audio file</label>
+          <label>AUDIO_FILE (optional upload)</label>
           <input id="audioFile" type="file" accept="audio/*" />
         </div>
       </div>
 
       <div class="field">
-        <label>Upload photos (auto-compressed to JPEG)</label>
+        <label>PHOTOS (auto-compressed to JPEG)</label>
         <input id="photoFiles" type="file" accept="image/*" multiple />
       </div>
 
       <div class="field">
-        <label>Tags (comma-separated)</label>
-        <input id="postTags" placeholder="mix, diary, 35mm" />
+        <label>TAGS (comma-separated)</label>
+        <input id="postTags" placeholder="shoegaze, tape, 35mm" />
       </div>
 
       <div class="status" id="composerStatus"></div>
 
       <div class="modal-foot">
-        <button type="button" id="closeStudioBtn">Cancel</button>
-        <div style="display:flex; gap:6px;">
-          <button type="button" id="exportJsonBtn">Download posts.json</button>
-          <button type="submit" class="primary">Publish Post</button>
+        <button type="button" id="closeStudioBtn">cancel</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="exportJsonBtn">export posts.json</button>
+          <button type="submit" class="primary">commit &amp; publish</button>
         </div>
       </div>
     </form>
   </dialog>
 
-  <!-- GitHub Sync Settings Modal -->
+  <!-- GitHub Sync Modal -->
   <dialog id="syncDialog">
-    <div class="dialog-bar">GitHub Pages Sync Settings</div>
+    <div class="dialog-bar">git_remote.conf</div>
     <div class="dialog-body">
-      <p style="margin:0 0 10px; font-family:Verdana,sans-serif; font-size:11px;">
-        Anyone can read the blog. To commit new posts, audio, and photos directly to your repo,
-        paste a Fine-Grained PAT with <strong>Contents: Read and write</strong> on your repository.
+      <p style="margin:0 0 12px; font-size:12px; color:var(--phosphor-dim);">
+        Readers need no auth. To commit new entries, audio, and photos to GitHub Pages, set a
+        Fine-Grained PAT with <strong style="color:var(--phosphor);">Contents: Read and write</strong>.
       </p>
       <div class="row">
         <div class="field">
-          <label>Owner</label>
-          <input id="ghOwner" placeholder="your-username" />
+          <label>OWNER</label>
+          <input id="ghOwner" placeholder="username" />
         </div>
         <div class="field">
-          <label>Repo name</label>
-          <input id="ghRepo" placeholder="your-username.github.io" />
+          <label>REPO</label>
+          <input id="ghRepo" placeholder="username.github.io" />
         </div>
       </div>
       <div class="row">
         <div class="field">
-          <label>Branch</label>
+          <label>BRANCH</label>
           <input id="ghBranch" value="main" />
         </div>
         <div class="field">
-          <label>Fine-Grained Token (stored locally)</label>
+          <label>FINE_GRAINED_TOKEN (browser localStorage)</label>
           <input id="ghToken" type="password" placeholder="github_pat_..." />
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" id="closeSyncBtn">Close</button>
-        <button type="button" id="saveSyncBtn" class="primary">Save Settings</button>
+        <button type="button" id="closeSyncBtn">close</button>
+        <button type="button" id="saveSyncBtn" class="primary">save config</button>
       </div>
     </div>
   </dialog>
 
   <!-- Lightbox -->
   <dialog id="lightbox" class="lightbox">
-    <img id="lightboxImg" alt="Full size photo" />
+    <img id="lightboxImg" alt="Expanded photo" />
   </dialog>
 
   <script>
     const SEED_POSTS = [
       {
-        id: "welcome-1",
-        title: "Welcome to my corner of the web",
+        id: "init-01",
+        title: "system_boot_notes",
         type: "essay",
-        date: "2026-12-20",
-        body: "Keeping it simple: plain HTML, serif text, links that stay blue, and room for writing, demos, and personal photos.\n> Build small pages that last.\nUse + New Post to draft locally, download posts.json, or wire up GitHub Sync to publish directly to your repository.",
+        date: "2026-12-21",
+        body: "Static terminal blog online. No database, no CMS lock-in.\n> Plain text, raw audio, and personal frames.\nUse [+ write_entry] to draft locally, export posts.json, or configure [git_sync] to push directly.",
         audioUrl: "",
         photos: [],
-        tags: ["meta", "weblog"]
+        tags: ["init", "github-pages"]
       }
     ];
 
-    const STORAGE_POSTS = "gh_blog_posts_v1";
-    const STORAGE_SYNC = "gh_blog_sync_v1";
-    const STORAGE_HITS = "gh_blog_hits_v1";
+    const STORAGE_POSTS = "gh_hacker_blog_posts_v1";
+    const STORAGE_SYNC = "gh_hacker_blog_sync_v1";
+    const STORAGE_HITS = "gh_hacker_blog_hits_v1";
 
     let posts = [];
     let activeType = "all";
     let searchQuery = "";
     const $ = (id) => document.getElementById(id);
 
-    // Simple local visit counter
-    const hits = (parseInt(localStorage.getItem(STORAGE_HITS) || "420", 10) || 420) + 1;
+    function tickClock() {
+      const now = new Date();
+      $("clock").textContent = now.toISOString().slice(11, 19) + " UTC";
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    const hits = (parseInt(localStorage.getItem(STORAGE_HITS) || "0", 10) || 0) + 1;
     localStorage.setItem(STORAGE_HITS, String(hits));
     $("hitCounter").textContent = String(hits).padStart(6, "0");
 
@@ -596,6 +583,7 @@
     }
 
     function render() {
+      $("entryCount").textContent = String(posts.length);
       const q = searchQuery.trim().toLowerCase();
       const filtered = posts.filter((p) => {
         const typeOk = activeType === "all" || p.type === activeType;
@@ -605,20 +593,22 @@
 
       const feed = $("feed");
       if (!filtered.length) {
-        feed.innerHTML = `<p style="color:#555; font-family:Verdana,sans-serif; font-size:12px;">No entries found.</p>`;
+        feed.innerHTML = `<article class="post"><p style="color:var(--phosphor-dim); margin:0;">0 matches found.</p></article>`;
         return;
       }
 
       feed.innerHTML = filtered.map((p) => `
         <article class="post">
-          <div class="post-head">
-            <h2>${escapeHtml(p.title)}</h2>
-            <div class="meta">Posted ${escapeHtml(p.date || "")} | Category: ${escapeHtml(p.type || "essay")}</div>
+          <div class="post-meta">
+            <span>[${escapeHtml(p.date || "")}]</span>
+            <span>stream=${escapeHtml(p.type || "essay")}</span>
+            <span>id=${escapeHtml(p.id || "")}</span>
           </div>
+          <h2>${escapeHtml(p.title)}</h2>
           <div class="body">${formatBody(p.body)}</div>
           ${p.audioUrl ? `
             <div class="audio-card">
-              <div class="audio-title">Audio Attachment</div>
+              <div class="audio-label">// audio_stream</div>
               <audio controls preload="metadata" src="${escapeHtml(p.audioUrl)}"></audio>
             </div>
           ` : ""}
@@ -628,7 +618,7 @@
             </div>
           ` : ""}
           ${Array.isArray(p.tags) && p.tags.length ? `
-            <div class="tags">Tags: ${p.tags.map((t) => `#${escapeHtml(t)}`).join(" ")}</div>
+            <div class="tags">${p.tags.map((t) => `<span>#${escapeHtml(t)}</span>`).join("")}</div>
           ` : ""}
         </article>
       `).join("");
@@ -712,11 +702,10 @@
     });
 
     $("typeFilters").addEventListener("click", (e) => {
-      const link = e.target.closest("a[data-type]");
-      if (!link) return;
-      e.preventDefault();
-      activeType = link.dataset.type;
-      $("typeFilters").querySelectorAll("a").forEach((a) => a.classList.toggle("active", a === link));
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeType = btn.dataset.type;
+      $("typeFilters").querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
       render();
     });
 
@@ -760,7 +749,7 @@
     $("postForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = $("composerStatus");
-      status.textContent = "Preparing entry...";
+      status.textContent = "allocating buffers...";
 
       const id = `${Date.now()}`;
       const title = $("postTitle").value.trim();
@@ -781,7 +770,7 @@
           const safeName = audioFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
           const repoAudioPath = `assets/audio/${id}-${safeName}`;
           if (canCommit) {
-            status.textContent = `Uploading ${repoAudioPath}...`;
+            status.textContent = `pushing ${repoAudioPath}...`;
             await ghPutFile(cfg, repoAudioPath, await fileToBase64(audioFile), `Add audio ${safeName}`);
             audioUrl = repoAudioPath;
           } else {
@@ -794,7 +783,7 @@
           const { base64, dataUrl } = await compressImageToBase64(photoFiles[i]);
           const repoPhotoPath = `assets/photos/${id}-${i + 1}.jpg`;
           if (canCommit) {
-            status.textContent = `Uploading ${repoPhotoPath}...`;
+            status.textContent = `pushing ${repoPhotoPath}...`;
             await ghPutFile(cfg, repoPhotoPath, base64, `Add photo ${i + 1} for ${id}`);
             photos.push(repoPhotoPath);
           } else {
@@ -807,18 +796,18 @@
         localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
 
         if (canCommit) {
-          status.textContent = "Committing posts.json...";
+          status.textContent = "updating posts.json...";
           await ghPutFile(cfg, "posts.json", toBase64Utf8(JSON.stringify(posts, null, 2)), `Publish: ${title}`);
-          status.textContent = "Published to GitHub Pages.";
+          status.textContent = "committed. GitHub Pages rebuilds shortly.";
         } else {
-          status.textContent = "Saved locally. Download posts.json to update the public site.";
+          status.textContent = "cached locally. export posts.json to publish globally.";
         }
 
         render();
         $("postForm").reset();
         setTimeout(() => $("studioDialog").close(), 900);
       } catch (err) {
-        status.textContent = `Error: ${err.message}`;
+        status.textContent = `err: ${err.message}`;
       }
     });
 
